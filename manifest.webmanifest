@@ -2,7 +2,9 @@
   "name": "Project Clover V3",
   "short_name": "Clover V3",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#100d17",
-  "theme_color": "#120f1b"
+  "theme_color": "#120f1b",
+  "description": "Experimental local AI character test"
 }
