@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#120f1b">
+  <title>Project Clover V3</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="mark">✦</div>
+      <div><p class="eyebrow">DARK FANTASY · LOCAL AI</p><h1>Project Clover <span>V3</span></h1></div>
+      <div class="local-tag"><i></i> ON-DEVICE</div>
+    </header>
+    <section class="notice">
+      <strong>V3 local AI test build</strong>
+      <p>This is an experimental first integration. The model engine and model files must be downloaded while online. Once cached successfully, offline use may be possible, but Safari storage eviction and iOS memory limits mean this must be tested on your device.</p>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">01 / ENGINE</p><h2>Prepare your local model</h2></div><span class="pill" id="gpu-pill">Checking GPU…</span></div>
+      <p class="muted">Choose a small instruction model from WebLLM's current built-in catalogue. Start with the smallest available option.</p>
+      <label for="model-select">Available small models</label>
+      <select id="model-select" disabled><option>Checking WebLLM catalogue…</option></select>
+      <div class="actions">
+        <button id="load-btn" class="primary" disabled>Load selected model</button>
+        <button id="unload-btn" class="secondary" disabled>Unload model</button>
+      </div>
+      <div class="progress-wrap"><div id="progress-bar"></div></div>
+      <p id="engine-status" class="status" role="status">Waiting for compatibility check.</p>
+      <p class="tiny">Model downloads can be hundreds of megabytes or more. Use Wi‑Fi, keep Safari open, and do not start if you have insufficient free storage. This prototype does not yet guarantee persistent offline model storage.</p>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">02 / CHARACTER TEST</p><h2>Try a local conversation</h2></div><span class="pill" id="model-pill">NO MODEL</span></div>
+      <label for="character-name">Character name</label>
+      <input id="character-name" maxlength="50" value="Clover" placeholder="Character name">
+      <label for="character-prompt">Character description / instructions</label>
+      <textarea id="character-prompt" rows="3" maxlength="1800">You are Clover, a thoughtful fantasy roleplay companion. Stay in character, write engaging fictional dialogue, and do not claim to have real-world experiences.</textarea>
+      <div id="chat-log" class="chat-log" aria-live="polite"><div class="empty">Load a model to begin a local test conversation.</div></div>
+      <form id="chat-form">
+        <textarea id="user-input" rows="2" placeholder="Write a message…" disabled></textarea>
+        <button id="send-btn" class="primary" disabled>Send</button>
+      </form>
+    </section>
+    <section class="panel">
+      <p class="eyebrow">03 / PRIVACY & STORAGE</p>
+      <h2>Local by design</h2>
+      <ul class="checks">
+        <li>Chat messages are saved in this browser's local storage.</li>
+        <li>Prompts are sent to the model running in this browser, not to an AI chat API.</li>
+        <li>The initial WebLLM library and model weights are fetched from their hosting sources during setup.</li>
+        <li>Do not clear Safari website data; export or copy anything important before testing.</li>
+      </ul>
+      <button id="export-btn" class="secondary">Export test conversation</button>
+    </section>
+    <footer>Project Clover V3 · experimental build · not a finished roleplay app</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

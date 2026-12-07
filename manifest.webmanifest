@@ -1,0 +1,8 @@
+{
+  "name": "Project Clover V3",
+  "short_name": "Clover V3",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#100d17",
+  "theme_color": "#120f1b"
+}
